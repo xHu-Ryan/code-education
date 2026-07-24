@@ -1,0 +1,30 @@
+{
+  "name": "video-editor-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "基于 Tauri 和 FFmpeg.wasm 的跨平台视频切片桌面应用",
+  "scripts": {
+    "prepare:ffmpeg": "node scripts/copy-ffmpeg-assets.mjs",
+    "dev:web": "node scripts/copy-ffmpeg-assets.mjs && vite --configLoader runner",
+    "build:web": "node scripts/copy-ffmpeg-assets.mjs && vite build --configLoader runner && node scripts/check-dist.mjs",
+    "preview": "vite preview --configLoader runner",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check:config": "node scripts/check-tauri-config.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "build:windows": "set \"PATH=%USERPROFILE%\\.cargo\\bin;%PATH%\" && tauri build --bundles nsis,msi",
+    "build:mac": "tauri build --bundles app,dmg"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.11.0",
+    "@ffmpeg/ffmpeg": "0.11.6"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "vite": "^6.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

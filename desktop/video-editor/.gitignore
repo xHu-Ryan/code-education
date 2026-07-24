@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/ffmpeg/
+src-tauri/target/
+.npm-cache/
+*.log
